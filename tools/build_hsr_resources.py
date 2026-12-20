@@ -29,11 +29,15 @@ CROPS = [
     ("phone_honor.png", "manual_20261103_213205_023.png", (870, 486, 950, 566)),
     ("phone_guide.png", "manual_20261110_211931_037.png", (762, 596, 834, 674)),
     ("guide_tab_daily.png", "manual_20261103_213226_694.png", (150, 86, 226, 138)),
+    ("guide_tab_daily_off.png", "manual_20261103_213431_834.png", (150, 86, 226, 138)),
     ("guide_tab_survival.png", "manual_20261103_213431_834.png", (244, 86, 320, 138)),
+    ("guide_tab_survival_off.png", "manual_20261103_213226_694.png", (244, 86, 320, 138)),
     ("assignment_claim.png", "manual_20261103_213247_386.png", (864, 612, 1158, 660)),
     ("mail_claim_all.png", "manual_20261103_213258_728.png", (272, 636, 458, 678)),
     ("honor_tab_reward.png", "manual_20261103_213312_131.png", (18, 92, 74, 152)),
+    ("honor_tab_reward_off.png", "manual_20261103_213318_812.png", (18, 92, 74, 152)),
     ("honor_tab_quest.png", "manual_20261103_213318_812.png", (18, 178, 74, 238)),
+    ("honor_tab_quest_off.png", "manual_20261103_213312_131.png", (18, 178, 74, 238)),
     ("calyx_challenge.png", "manual_20261103_213459_949.png", (816, 640, 1244, 684)),
     ("team_start_challenge.png", "manual_20261103_213512_106.png", (940, 640, 1212, 684)),
     ("battle_exit.png", "manual_20261103_213633_788.png", (282, 612, 590, 656)),
@@ -134,6 +138,18 @@ def build_pipelines():
     PIPELINE_DIR.mkdir(parents=True, exist_ok=True)
     print(f"[*] 开始生成流水线 JSON 文件到 {PIPELINE_DIR}...")
 
+    # 通用宽 ROI（兼容 0 ~ 150px 安全区横向缩进，如 OriginOS 7 / Android 17 虚拟屏）
+    HUD_PHONE_ROI = [0, 20, 220, 85]
+    HUD_GUIDE_ROI = [820, 5, 240, 85]
+    HUD_HONOR_ROI = [680, 5, 260, 85]
+    CLOSE_X_ROI = [1040, 0, 240, 95]
+    CLOSE_X_TEMPLATES = [
+        "phone_close_mask.png",
+        "stage_close_dark_mask.png",
+        "phone_close.png",
+        "stage_close_dark.png",
+    ]
+
     # Startup.json
     startup_pipeline = {
         "StartUp": {
@@ -157,16 +173,12 @@ def build_pipelines():
                 "进入游戏"
             ],
             "roi": [
-                450,
+                400,
                 520,
-                380,
+                480,
                 180
             ],
             "action": "Click",
-            "target": [
-                640,
-                660
-            ],
             "post_delay": 3000,
             "next": [
                 "CheckMainWorld",
@@ -245,12 +257,7 @@ def build_pipelines():
                 "hud_phone.png"
             ],
             "green_mask": True,
-            "roi": [
-                5,
-                25,
-                65,
-                70
-            ],
+            "roi": HUD_PHONE_ROI,
             "threshold": 0.65,
             "action": "DoNothing",
             "pre_delay": 0,
@@ -277,10 +284,10 @@ def build_pipelines():
                 "无名勋礼"
             ],
             "roi": [
-                730,
-                250,
-                460,
-                450
+                580,
+                240,
+                620,
+                460
             ],
             "action": "DoNothing",
             "pre_delay": 0,
@@ -294,42 +301,19 @@ def build_pipelines():
                 "hud_phone.png"
             ],
             "green_mask": True,
-            "roi": [
-                5,
-                25,
-                65,
-                70
-            ],
+            "roi": HUD_PHONE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                30,
-                60
-            ],
             "post_delay": 700
         },
         "CloseTopRightModal": {
             "desc": "点击右上角关闭按钮",
             "recognition": "TemplateMatch",
-            "template": [
-                "phone_close_mask.png",
-                "stage_close_dark_mask.png",
-                "phone_close.png",
-                "stage_close_dark.png"
-            ],
+            "template": CLOSE_X_TEMPLATES,
             "green_mask": True,
-            "roi": [
-                1190,
-                5,
-                85,
-                80
-            ],
+            "roi": CLOSE_X_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600
         },
         "ReturnToMainWorld": {
@@ -366,18 +350,9 @@ def build_pipelines():
                 "hud_phone.png"
             ],
             "green_mask": True,
-            "roi": [
-                5,
-                25,
-                65,
-                70
-            ],
+            "roi": HUD_PHONE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                30,
-                60
-            ],
             "post_delay": 800,
             "next": [
                 "AssignmentFromPhone"
@@ -390,16 +365,12 @@ def build_pipelines():
                 "委托"
             ],
             "roi": [
-                1050,
-                250,
-                140,
-                120
+                900,
+                240,
+                320,
+                150
             ],
             "action": "Click",
-            "target": [
-                1123,
-                310
-            ],
             "post_delay": 900,
             "next": [
                 "AssignmentAlreadyOpen"
@@ -416,7 +387,7 @@ def build_pipelines():
             "roi": [
                 20,
                 10,
-                900,
+                960,
                 650
             ],
             "action": "DoNothing",
@@ -433,17 +404,13 @@ def build_pipelines():
             "recognition": "TemplateMatch",
             "template": "assignment_claim.png",
             "roi": [
-                840,
-                590,
-                340,
-                90
+                700,
+                580,
+                520,
+                110
             ],
             "threshold": 0.75,
             "action": "Click",
-            "target": [
-                1011,
-                636
-            ],
             "post_delay": 900,
             "focus": {
                 "Node.Recognition.Succeeded": "已点击委托【领取奖励】"
@@ -461,10 +428,10 @@ def build_pipelines():
                 "领取奖励"
             ],
             "roi": [
-                350,
-                580,
-                830,
-                110
+                250,
+                570,
+                980,
+                125
             ],
             "action": "Click",
             "post_delay": 900,
@@ -481,10 +448,10 @@ def build_pipelines():
                 "再次派遣"
             ],
             "roi": [
-                400,
-                580,
-                600,
-                110
+                300,
+                570,
+                760,
+                125
             ],
             "action": "Click",
             "post_delay": 900,
@@ -518,11 +485,12 @@ def build_pipelines():
         },
         "AssignmentDoneClose": {
             "desc": "关闭委托界面退回手机菜单",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "AssignmentExitPhone",
@@ -532,25 +500,11 @@ def build_pipelines():
         "AssignmentExitPhone": {
             "desc": "关闭手机菜单退回大世界",
             "recognition": "TemplateMatch",
-            "template": [
-                "phone_close_mask.png",
-                "stage_close_dark_mask.png",
-                "phone_close.png",
-                "stage_close_dark.png"
-            ],
+            "template": CLOSE_X_TEMPLATES,
             "green_mask": True,
-            "roi": [
-                1190,
-                5,
-                85,
-                80
-            ],
+            "roi": CLOSE_X_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "CheckMainWorld"
@@ -558,11 +512,12 @@ def build_pipelines():
         },
         "AssignmentReturnAndRetry": {
             "desc": "异常时退回重试",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "AssignmentOpenPhone",
@@ -595,18 +550,9 @@ def build_pipelines():
                 "hud_phone.png"
             ],
             "green_mask": True,
-            "roi": [
-                5,
-                25,
-                65,
-                70
-            ],
+            "roi": HUD_PHONE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                30,
-                60
-            ],
             "post_delay": 800,
             "next": [
                 "MailFromPhone",
@@ -624,45 +570,36 @@ def build_pipelines():
             ],
             "green_mask": True,
             "roi": [
-                1195,
-                190,
-                80,
-                80
+                1020,
+                175,
+                260,
+                105
             ],
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1236,
-                230
-            ],
             "post_delay": 900,
             "next": [
                 "MailAlreadyOpen"
             ]
         },
         "MailFromPhoneByAnchor": {
-            "desc": "当背景变化导致邮箱图标模板未命中时，通过识别手机菜单文字锚点直接点击右侧固定邮箱坐标",
+            "desc": "当背景变化导致邮箱图标模板未命中时，通过识别手机菜单【委托】文本相对偏移点击右侧邮箱图标",
             "recognition": "OCR",
             "expected": [
-                "委托",
-                "指南",
-                "合成",
-                "成就",
-                "角色",
-                "跃迁",
-                "商店",
-                "好友"
+                "委托"
             ],
             "roi": [
-                580,
-                250,
-                620,
-                450
+                880,
+                240,
+                340,
+                150
             ],
             "action": "Click",
-            "target": [
-                1236,
-                230
+            "target_offset": [
+                112,
+                -105,
+                0,
+                0
             ],
             "post_delay": 900,
             "next": [
@@ -680,7 +617,7 @@ def build_pipelines():
             "roi": [
                 20,
                 10,
-                500,
+                650,
                 690
             ],
             "action": "DoNothing",
@@ -698,16 +635,12 @@ def build_pipelines():
                 "全部领取"
             ],
             "roi": [
-                250,
-                620,
-                230,
-                75
+                180,
+                610,
+                440,
+                90
             ],
             "action": "Click",
-            "target": [
-                365,
-                657
-            ],
             "post_delay": 900,
             "focus": {
                 "Node.Recognition.Succeeded": "已点击邮件【全部领取】"
@@ -742,11 +675,12 @@ def build_pipelines():
         },
         "MailDoneClose": {
             "desc": "关闭邮箱界面",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "MailExitPhone",
@@ -756,25 +690,11 @@ def build_pipelines():
         "MailExitPhone": {
             "desc": "关闭手机菜单退回大世界",
             "recognition": "TemplateMatch",
-            "template": [
-                "phone_close_mask.png",
-                "stage_close_dark_mask.png",
-                "phone_close.png",
-                "stage_close_dark.png"
-            ],
+            "template": CLOSE_X_TEMPLATES,
             "green_mask": True,
-            "roi": [
-                1190,
-                5,
-                85,
-                80
-            ],
+            "roi": CLOSE_X_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "CheckMainWorld"
@@ -782,11 +702,12 @@ def build_pipelines():
         },
         "MailReturnAndRetry": {
             "desc": "异常时退回重试",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "MailOpenPhone",
@@ -820,18 +741,9 @@ def build_pipelines():
                 "hud_guide.png"
             ],
             "green_mask": True,
-            "roi": [
-                970,
-                10,
-                80,
-                75
-            ],
+            "roi": HUD_GUIDE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1010,
-                44
-            ],
             "post_delay": 800,
             "next": [
                 "DailySwitchTab",
@@ -846,18 +758,9 @@ def build_pipelines():
                 "hud_phone.png"
             ],
             "green_mask": True,
-            "roi": [
-                5,
-                25,
-                65,
-                70
-            ],
+            "roi": HUD_PHONE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                30,
-                60
-            ],
             "post_delay": 800,
             "next": [
                 "DailyFromPhone"
@@ -870,16 +773,12 @@ def build_pipelines():
                 "指南"
             ],
             "roi": [
-                740,
-                575,
-                130,
-                115
+                600,
+                560,
+                320,
+                140
             ],
             "action": "Click",
-            "target": [
-                802,
-                633
-            ],
             "post_delay": 800,
             "next": [
                 "DailySwitchTab",
@@ -887,27 +786,19 @@ def build_pipelines():
             ]
         },
         "DailySwitchTab": {
-            "desc": "打开指南后始终先点击第一个标签页（每日实训），防止因实训完成默认停留在第二页",
-            "recognition": "OCR",
-            "expected": [
-                "星际和平指南",
-                "每日实训",
-                "生存索引",
-                "逐光捡金",
-                "旷宇纷争",
-                "战术训练"
+            "desc": "打开指南后若未停留在第一个标签页（每日实训），动态匹配未选中态图标并点击切回",
+            "recognition": "TemplateMatch",
+            "template": [
+                "guide_tab_daily_off.png"
             ],
             "roi": [
-                20,
-                10,
-                600,
-                150
+                80,
+                65,
+                360,
+                100
             ],
+            "threshold": 0.72,
             "action": "Click",
-            "target": [
-                188,
-                112
-            ],
             "post_delay": 700,
             "next": [
                 "DailyAlreadyOpen"
@@ -922,8 +813,8 @@ def build_pipelines():
             "roi": [
                 20,
                 10,
-                250,
-                70
+                380,
+                80
             ],
             "action": "DoNothing",
             "pre_delay": 0,
@@ -941,10 +832,10 @@ def build_pipelines():
                 "本日活跃度已满"
             ],
             "roi": [
-                100,
-                520,
-                1080,
-                120
+                80,
+                510,
+                1120,
+                130
             ],
             "action": "DoNothing",
             "pre_delay": 0,
@@ -963,10 +854,10 @@ def build_pipelines():
                 "领取"
             ],
             "roi": [
-                100,
-                520,
-                1080,
-                120
+                80,
+                510,
+                1120,
+                130
             ],
             "action": "Click",
             "post_delay": 600,
@@ -976,11 +867,23 @@ def build_pipelines():
             ]
         },
         "DailyClaimProgressNodes": {
-            "desc": "点击顶部活跃度进度条宝箱（点满500档）",
+            "desc": "动态识别顶部活跃度进度条【500】并点击其上方宝箱领取全部档位奖励",
+            "recognition": "OCR",
+            "expected": [
+                "500"
+            ],
+            "roi": [
+                880,
+                150,
+                340,
+                110
+            ],
             "action": "Click",
-            "target": [
-                1135,
-                187
+            "target_offset": [
+                0,
+                -32,
+                0,
+                0
             ],
             "post_delay": 600,
             "next": [
@@ -1013,11 +916,12 @@ def build_pipelines():
         },
         "DailyDoneClose": {
             "desc": "关闭指南界面",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "DailyExitPhone",
@@ -1027,25 +931,11 @@ def build_pipelines():
         "DailyExitPhone": {
             "desc": "若在手机菜单则关闭退出",
             "recognition": "TemplateMatch",
-            "template": [
-                "phone_close_mask.png",
-                "stage_close_dark_mask.png",
-                "phone_close.png",
-                "stage_close_dark.png"
-            ],
+            "template": CLOSE_X_TEMPLATES,
             "green_mask": True,
-            "roi": [
-                1190,
-                5,
-                85,
-                80
-            ],
+            "roi": CLOSE_X_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "CheckMainWorld"
@@ -1077,18 +967,9 @@ def build_pipelines():
                 "hud_honor.png"
             ],
             "green_mask": True,
-            "roi": [
-                840,
-                10,
-                75,
-                75
-            ],
+            "roi": HUD_HONOR_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                876,
-                44
-            ],
             "post_delay": 900,
             "next": [
                 "HonorAlreadyOpen"
@@ -1102,18 +983,9 @@ def build_pipelines():
                 "hud_phone.png"
             ],
             "green_mask": True,
-            "roi": [
-                5,
-                25,
-                65,
-                70
-            ],
+            "roi": HUD_PHONE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                30,
-                60
-            ],
             "post_delay": 800,
             "next": [
                 "HonorFromPhone",
@@ -1127,23 +999,19 @@ def build_pipelines():
                 "无名勋礼"
             ],
             "roi": [
-                850,
-                470,
-                120,
-                115
+                680,
+                450,
+                340,
+                140
             ],
             "action": "Click",
-            "target": [
-                910,
-                525
-            ],
             "post_delay": 900,
             "next": [
                 "HonorAlreadyOpen"
             ]
         },
         "HonorClosePhoneAndClickHud": {
-            "desc": "若手机菜单中未出现无名勋礼磁贴，关闭手机菜单并退回大世界点击右上角HUD图标",
+            "desc": "若手机菜单中未出现无名勋礼磁贴，识别手机菜单后触发关闭并退回大世界点击右上角HUD图标",
             "recognition": "OCR",
             "expected": [
                 "委托",
@@ -1157,30 +1025,24 @@ def build_pipelines():
                 620,
                 450
             ],
-            "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
-            "post_delay": 800,
+            "action": "DoNothing",
+            "pre_delay": 0,
+            "post_delay": 0,
             "next": [
-                "HonorOpenFromHud",
-                "HonorClickHudDirect"
+                "HonorClosePhoneModal"
             ]
         },
-        "HonorClickHudDirect": {
-            "desc": "直接点击右上角HUD无名勋礼坐标",
-            "recognition": "DirectHit",
+        "HonorClosePhoneModal": {
+            "desc": "动态识别并点击右上角关闭按钮退出手机菜单",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.65,
             "action": "Click",
-            "target": [
-                876,
-                44
-            ],
-            "max_hit": 1,
-            "post_delay": 900,
+            "post_delay": 800,
             "next": [
-                "HonorAlreadyOpen",
-                "HonorDoneClose"
+                "HonorOpenFromHud"
             ]
         },
         "HonorAlreadyOpen": {
@@ -1192,8 +1054,8 @@ def build_pipelines():
             "roi": [
                 20,
                 10,
-                220,
-                70
+                360,
+                80
             ],
             "action": "DoNothing",
             "pre_delay": 0,
@@ -1203,12 +1065,20 @@ def build_pipelines():
             ]
         },
         "HonorSwitchToQuestTab": {
-            "desc": "点击左侧任务标签",
-            "action": "Click",
-            "target": [
-                46,
-                208
+            "desc": "动态识别并点击左侧任务标签",
+            "recognition": "TemplateMatch",
+            "template": [
+                "honor_tab_quest_off.png",
+                "honor_tab_quest.png"
             ],
+            "roi": [
+                0,
+                155,
+                240,
+                120
+            ],
+            "threshold": 0.70,
+            "action": "Click",
             "post_delay": 700,
             "next": [
                 "HonorClaimQuests",
@@ -1223,10 +1093,10 @@ def build_pipelines():
                 "领取"
             ],
             "roi": [
-                750,
-                580,
-                490,
-                125
+                600,
+                575,
+                650,
+                130
             ],
             "action": "Click",
             "post_delay": 800,
@@ -1263,12 +1133,20 @@ def build_pipelines():
             ]
         },
         "HonorSwitchToRewardTab": {
-            "desc": "点击左侧奖励标签",
-            "action": "Click",
-            "target": [
-                46,
-                122
+            "desc": "动态识别并点击左侧奖励标签",
+            "recognition": "TemplateMatch",
+            "template": [
+                "honor_tab_reward_off.png",
+                "honor_tab_reward.png"
             ],
+            "roi": [
+                0,
+                70,
+                240,
+                110
+            ],
+            "threshold": 0.70,
+            "action": "Click",
             "post_delay": 700,
             "next": [
                 "HonorClaimRewards",
@@ -1277,16 +1155,16 @@ def build_pipelines():
             ]
         },
         "HonorClaimRewards": {
-            "desc": "点击奖励一键领取（兼容未解锁荣勋时位于左侧 [788,646,166,46] 与右侧两种位置）",
+            "desc": "点击奖励一键领取（兼容未解锁荣勋时位于左侧与右侧两种位置）",
             "recognition": "OCR",
             "expected": [
                 "一键领取"
             ],
             "roi": [
-                750,
-                620,
-                490,
-                90
+                600,
+                610,
+                650,
+                100
             ],
             "action": "Click",
             "post_delay": 800,
@@ -1303,10 +1181,10 @@ def build_pipelines():
             "recognition": "TemplateMatch",
             "template": "honor_reward_claim_all.png",
             "roi": [
-                750,
-                620,
-                490,
-                90
+                600,
+                610,
+                650,
+                100
             ],
             "threshold": 0.75,
             "action": "Click",
@@ -1344,11 +1222,12 @@ def build_pipelines():
         },
         "HonorDoneClose": {
             "desc": "关闭无名勋礼界面",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "HonorExitPhone",
@@ -1358,25 +1237,11 @@ def build_pipelines():
         "HonorExitPhone": {
             "desc": "关闭手机菜单退回大世界",
             "recognition": "TemplateMatch",
-            "template": [
-                "phone_close_mask.png",
-                "stage_close_dark_mask.png",
-                "phone_close.png",
-                "stage_close_dark.png"
-            ],
+            "template": CLOSE_X_TEMPLATES,
             "green_mask": True,
-            "roi": [
-                1190,
-                5,
-                85,
-                80
-            ],
+            "roi": CLOSE_X_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [
-                1235,
-                42
-            ],
             "post_delay": 600,
             "next": [
                 "CheckMainWorld"
@@ -1409,10 +1274,9 @@ def build_pipelines():
                 "hud_guide.png"
             ],
             "green_mask": True,
-            "roi": [970, 10, 80, 75],
+            "roi": HUD_GUIDE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [1010, 44],
             "post_delay": 800,
             "next": [
                 "PowerInSurvivalIndex",
@@ -1427,10 +1291,9 @@ def build_pipelines():
                 "hud_phone.png"
             ],
             "green_mask": True,
-            "roi": [5, 25, 65, 70],
+            "roi": HUD_PHONE_ROI,
             "threshold": 0.65,
             "action": "Click",
-            "target": [30, 60],
             "post_delay": 700,
             "next": [
                 "PowerFromPhone"
@@ -1440,9 +1303,8 @@ def build_pipelines():
             "desc": "从手机菜单点击指南磁贴",
             "recognition": "OCR",
             "expected": ["指南"],
-            "roi": [740, 575, 130, 115],
+            "roi": [600, 560, 320, 140],
             "action": "Click",
-            "target": [802, 633],
             "post_delay": 800,
             "next": [
                 "PowerInSurvivalIndex",
@@ -1450,18 +1312,15 @@ def build_pipelines():
             ]
         },
         "PowerSwitchToSurvivalTab": {
-            "desc": "识别已在指南界面后点击生存索引标签",
-            "recognition": "OCR",
-            "expected": [
-                "每日实训",
-                "生存索引",
-                "旷宇纷争",
-                "战术训练",
-                "星际和平指南"
+            "desc": "识别指南界面未选中态【生存索引】标签图标并动态点击",
+            "recognition": "TemplateMatch",
+            "template": [
+                "guide_tab_survival_off.png",
+                "guide_tab_survival.png"
             ],
-            "roi": [20, 10, 600, 150],
+            "roi": [140, 65, 360, 100],
+            "threshold": 0.72,
             "action": "Click",
-            "target": [284, 112],
             "post_delay": 700,
             "next": [
                 "PowerInSurvivalIndex"
@@ -1477,7 +1336,7 @@ def build_pipelines():
                 "凝滞虚影",
                 "侵蚀隧洞"
             ],
-            "roi": [105, 220, 330, 460],
+            "roi": [80, 210, 460, 470],
             "action": "DoNothing",
             "pre_delay": 0,
             "post_delay": 0,
@@ -1490,8 +1349,8 @@ def build_pipelines():
             "desc": "若左侧分类已下滑则拉回顶部",
             "recognition": "DirectHit",
             "action": "Swipe",
-            "begin": [270, 260],
-            "end": [270, 580],
+            "begin": [320, 260],
+            "end": [320, 580],
             "duration": 350,
             "post_delay": 600,
             "max_hit": 1,
@@ -1503,7 +1362,7 @@ def build_pipelines():
             "desc": "OCR识别并点击左侧副本分类（默认培养目标，由选项覆写）",
             "recognition": "OCR",
             "expected": ["培养目标"],
-            "roi": [105, 220, 330, 460],
+            "roi": [80, 210, 460, 470],
             "action": "Click",
             "post_delay": 700,
             "next": [
@@ -1514,7 +1373,7 @@ def build_pipelines():
             "desc": "点击侵蚀隧洞分类",
             "recognition": "OCR",
             "expected": ["侵蚀隧洞", "遗器"],
-            "roi": [105, 220, 330, 460],
+            "roi": [80, 210, 460, 470],
             "action": "Click",
             "post_delay": 700,
             "next": [
@@ -1525,7 +1384,7 @@ def build_pipelines():
             "desc": "点击凝滞虚影分类",
             "recognition": "OCR",
             "expected": ["凝滞虚影", "角色晋阶材料"],
-            "roi": [105, 220, 330, 460],
+            "roi": [80, 210, 460, 470],
             "action": "Click",
             "post_delay": 700,
             "next": [
@@ -1536,7 +1395,7 @@ def build_pipelines():
             "desc": "点击历战余响分类",
             "recognition": "OCR",
             "expected": ["历战余响", "行迹高级材料"],
-            "roi": [105, 220, 330, 460],
+            "roi": [80, 210, 460, 470],
             "action": "Click",
             "post_delay": 700,
             "next": [
@@ -1550,7 +1409,7 @@ def build_pipelines():
                 "进入",
                 "传送"
             ],
-            "roi": [985, 195, 190, 135],
+            "roi": [850, 195, 340, 135],
             "order_by": "Vertical",
             "index": 0,
             "action": "Click",
@@ -1570,7 +1429,7 @@ def build_pipelines():
                 "开始挑战",
                 "挑战"
             ],
-            "roi": [750, 540, 500, 155],
+            "roi": [600, 530, 660, 175],
             "action": "DoNothing",
             "pre_delay": 0,
             "post_delay": 100,
@@ -1584,7 +1443,7 @@ def build_pipelines():
             "desc": "检查并开启【快捷补充开拓力】开关（兼容普通副本与位面饰品提取不同纵坐标）",
             "recognition": "TemplateMatch",
             "template": "quick_refill_off.png",
-            "roi": [1175, 460, 80, 95],
+            "roi": [1030, 455, 240, 105],
             "threshold": 0.72,
             "action": "Click",
             "pre_delay": 80,
@@ -1602,7 +1461,7 @@ def build_pipelines():
             "desc": "通过模板匹配点击右下角亮色【+】按钮设置挑战次数（到达上限变灰时自动停止）",
             "recognition": "TemplateMatch",
             "template": "count_plus.png",
-            "roi": [1170, 515, 85, 95],
+            "roi": [1020, 510, 250, 105],
             "threshold": 0.72,
             "action": "Click",
             "pre_delay": 40,
@@ -1629,9 +1488,8 @@ def build_pipelines():
             "desc": "点击【快速刷取】使用助燃券秒刷（拟造花萼/凝滞虚影）",
             "recognition": "OCR",
             "expected": ["快速刷取"],
-            "roi": [600, 620, 190, 80],
+            "roi": [480, 615, 360, 90],
             "action": "Click",
-            "target": [694, 662],
             "post_delay": 1000,
             "max_hit": 0,
             "focus": {
@@ -1647,10 +1505,9 @@ def build_pipelines():
         "PowerQuickBattleConfirm": {
             "desc": "在快速刷取确认弹窗中点击【确认】",
             "recognition": "OCR",
-            "expected": ["确认", "确定", "使用助燃券"],
-            "roi": [620, 360, 400, 270],
+            "expected": ["确认", "确定"],
+            "roi": [580, 500, 440, 140],
             "action": "Click",
-            "target": [815, 590],
             "post_delay": 1500,
             "focus": {
                 "Node.Recognition.Succeeded": "已确认使用助燃券快速刷取，等待刷取完成..."
@@ -1664,10 +1521,9 @@ def build_pipelines():
         "PowerQuickBattleDismiss": {
             "desc": "助燃券快速刷取完成后点击【关闭】按钮",
             "recognition": "OCR",
-            "expected": ["关闭", "再来一次", "第1次刷取"],
-            "roi": [280, 280, 720, 350],
+            "expected": ["关闭"],
+            "roi": [260, 530, 420, 110],
             "action": "Click",
-            "target": [465, 590],
             "post_delay": 1000,
             "focus": {
                 "Node.Recognition.Succeeded": "已完成助燃券快速刷取，点击【关闭】并退回大世界"
@@ -1683,10 +1539,9 @@ def build_pipelines():
             "desc": "通过模板匹配点击快速刷取完成后的【关闭】按钮",
             "recognition": "TemplateMatch",
             "template": "quick_battle_close.png",
-            "roi": [290, 540, 350, 90],
+            "roi": [250, 530, 440, 110],
             "threshold": 0.85,
             "action": "Click",
-            "target": [465, 590],
             "post_delay": 1000,
             "focus": {
                 "Node.Recognition.Succeeded": "已完成助燃券快速刷取，点击【关闭】并退回大世界"
@@ -1702,9 +1557,8 @@ def build_pipelines():
             "desc": "在副本详情页识别并点击【挑战】",
             "recognition": "OCR",
             "expected": ["挑战"],
-            "roi": [790, 615, 470, 85],
+            "roi": [680, 610, 580, 95],
             "action": "Click",
-            "target": [1030, 662],
             "post_delay": 900,
             "next": [
                 "PowerInsufficientCancel",
@@ -1717,7 +1571,7 @@ def build_pipelines():
             "expected": [
                 "开始挑战"
             ],
-            "roi": [830, 610, 430, 85],
+            "roi": [680, 605, 580, 95],
             "action": "DoNothing",
             "pre_delay": 0,
             "post_delay": 0,
@@ -1729,41 +1583,41 @@ def build_pipelines():
             "desc": "点击【支援】按钮选择支援角色",
             "recognition": "OCR",
             "expected": ["支援"],
-            "roi": [470, 520, 760, 170],
+            "roi": [400, 515, 840, 180],
             "action": "Click",
             "post_delay": 700,
             "max_hit": 1,
             "focus": {
-                "Node.Recognition.Succeeded": "正在打开支援列表选择好友第一位支援角色..."
+                "Node.Recognition.Succeeded": "正在打开支援列表选择好友支援角色..."
             },
             "next": [
                 "PowerSelectFirstSupport"
             ]
         },
         "PowerSelectFirstSupport": {
-            "desc": "在支援角色列表中点击左侧第一位好友支援角色卡片",
+            "desc": "在支援角色列表中按【等级】OCR 动态定位并点击指定槽位好友支援角色卡片",
             "recognition": "OCR",
             "expected": [
-                "支援列表",
-                "支援角色",
-                "仅查看好友",
-                "刷新列表",
-                "支援详情"
+                "等级"
             ],
             "roi": [
                 20,
-                40,
-                480,
-                660
+                120,
+                280,
+                480
             ],
+            "order_by": "Vertical",
+            "index": 0,
             "action": "Click",
-            "target": [
-                220,
-                190
+            "target_offset": [
+                60,
+                -25,
+                0,
+                0
             ],
             "post_delay": 550,
             "focus": {
-                "Node.Recognition.Succeeded": "已选中第一位好友支援角色"
+                "Node.Recognition.Succeeded": "已选中第 1 位好友支援角色"
             },
             "next": [
                 "PowerConfirmSupportJoin",
@@ -1771,7 +1625,7 @@ def build_pipelines():
             ]
         },
         "PowerConfirmSupportJoin": {
-            "desc": "在普通副本支援角色页点击右下角【确认】让第一位好友支援角色入队",
+            "desc": "在普通副本支援角色页点击右下角【确认】让好友支援角色入队",
             "recognition": "OCR",
             "expected": [
                 "确认",
@@ -1779,19 +1633,15 @@ def build_pipelines():
                 "更换"
             ],
             "roi": [
-                900,
-                615,
-                350,
-                85
+                740,
+                610,
+                520,
+                95
             ],
             "action": "Click",
-            "target": [
-                1085,
-                664
-            ],
             "post_delay": 700,
             "focus": {
-                "Node.Recognition.Succeeded": "已确认第一位好友支援角色入队"
+                "Node.Recognition.Succeeded": "已确认好友支援角色入队"
             },
             "next": [
                 "PowerClickStartChallenge"
@@ -1801,9 +1651,8 @@ def build_pipelines():
             "desc": "点击【开始挑战】进入关卡战斗",
             "recognition": "OCR",
             "expected": ["开始挑战"],
-            "roi": [830, 610, 430, 85],
+            "roi": [680, 605, 580, 95],
             "action": "Click",
-            "target": [1070, 660],
             "post_delay": 2500,
             "max_hit": 2,
             "focus": {
@@ -1850,9 +1699,8 @@ def build_pipelines():
             "desc": "当自定义刷取次数超过单次上限时，点击【再来一次】继续下一整轮",
             "recognition": "OCR",
             "expected": ["再来一次"],
-            "roi": [670, 595, 340, 80],
+            "roi": [600, 585, 450, 95],
             "action": "Click",
-            "target": [844, 634],
             "post_delay": 2500,
             "max_hit": 0,
             "focus": {
@@ -1868,9 +1716,8 @@ def build_pipelines():
             "desc": "点击【退出关卡】",
             "recognition": "OCR",
             "expected": ["退出关卡"],
-            "roi": [260, 595, 350, 80],
+            "roi": [220, 585, 450, 95],
             "action": "Click",
-            "target": [436, 634],
             "post_delay": 2000,
             "focus": {
                 "Node.Recognition.Succeeded": "已完成当前轮次，退出关卡"
@@ -1891,7 +1738,7 @@ def build_pipelines():
                 "开始挑战",
                 "挑战"
             ],
-            "roi": [750, 540, 500, 155],
+            "roi": [600, 530, 660, 175],
             "action": "DoNothing",
             "pre_delay": 0,
             "post_delay": 150,
@@ -1908,7 +1755,7 @@ def build_pipelines():
             "desc": "为剩余轮次点击【+】按钮设置余数挑战次数",
             "recognition": "TemplateMatch",
             "template": "count_plus.png",
-            "roi": [1170, 515, 85, 95],
+            "roi": [1020, 510, 250, 105],
             "threshold": 0.72,
             "action": "Click",
             "pre_delay": 40,
@@ -1922,17 +1769,11 @@ def build_pipelines():
         "PowerExitDomainToMainWorld": {
             "desc": "若退关后停留在关卡详情页或指南页，点击右上角叉号关闭",
             "recognition": "TemplateMatch",
-            "template": [
-                "phone_close_mask.png",
-                "stage_close_dark_mask.png",
-                "phone_close.png",
-                "stage_close_dark.png"
-            ],
+            "template": CLOSE_X_TEMPLATES,
             "green_mask": True,
-            "roi": [1190, 5, 85, 80],
-            "threshold": 0.65,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.60,
             "action": "Click",
-            "target": [1235, 42],
             "post_delay": 900,
             "next": [
                 "CheckMainWorld",
@@ -1941,7 +1782,7 @@ def build_pipelines():
             ]
         },
         "PowerInsufficientCancel": {
-            "desc": "开拓力与后备开拓力均不足时弹出【开拓力补充】弹窗，点击取消并退回大世界",
+            "desc": "开拓力与后备开拓力均不足时弹出【开拓力补充】弹窗，转入动态点击取消并退回大世界",
             "recognition": "OCR",
             "expected": [
                 "开拓力补充",
@@ -1950,15 +1791,27 @@ def build_pipelines():
                 "星琼补充"
             ],
             "roi": [260, 140, 760, 360],
-            "action": "Click",
-            "target": [465, 520],
-            "post_delay": 1100,
+            "action": "DoNothing",
+            "pre_delay": 0,
+            "post_delay": 0,
             "focus": {
                 "Node.Recognition.Succeeded": "体力不足，已停止刷取并退回大世界"
             },
             "next": [
+                "PowerInsufficientClickCancel"
+            ]
+        },
+        "PowerInsufficientClickCancel": {
+            "desc": "在【开拓力补充】弹窗中动态识别并点击【取消】按钮",
+            "recognition": "OCR",
+            "expected": [
+                "取消"
+            ],
+            "roi": [260, 460, 440, 120],
+            "action": "Click",
+            "post_delay": 1100,
+            "next": [
                 "PowerCloseAfterExit",
-                "PowerCloseStageByText",
                 "PowerDoneClose",
                 "CheckMainWorld"
             ]
@@ -1966,17 +1819,11 @@ def build_pipelines():
         "PowerCloseAfterExit": {
             "desc": "若退关后仍有深色/浅色右上角叉号窗口，点击叉号关闭",
             "recognition": "TemplateMatch",
-            "template": [
-                "phone_close_mask.png",
-                "stage_close_dark_mask.png",
-                "phone_close.png",
-                "stage_close_dark.png"
-            ],
+            "template": CLOSE_X_TEMPLATES,
             "green_mask": True,
-            "roi": [1190, 5, 85, 80],
-            "threshold": 0.65,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.60,
             "action": "Click",
-            "target": [1235, 42],
             "post_delay": 900,
             "max_hit": 4,
             "next": [
@@ -1986,7 +1833,7 @@ def build_pipelines():
             ]
         },
         "PowerCloseStageByText": {
-            "desc": "通过识别关卡页或指南页文字直接点击右上角叉号退出",
+            "desc": "通过识别关卡页或指南页文字后转由动态叉号识别退出（不盲点写死坐标）",
             "recognition": "OCR",
             "expected": [
                 "挑战",
@@ -1998,20 +1845,23 @@ def build_pipelines():
                 "星际和平指南"
             ],
             "roi": [20, 10, 1240, 690],
-            "action": "Click",
-            "target": [1235, 42],
-            "post_delay": 900,
+            "action": "DoNothing",
+            "pre_delay": 0,
+            "post_delay": 0,
             "max_hit": 4,
             "next": [
-                "CheckMainWorld",
                 "PowerCloseAfterExit",
-                "PowerCloseStageByText"
+                "CheckMainWorld"
             ]
         },
         "PowerDoneClose": {
-            "desc": "关闭并退回大世界",
+            "desc": "动态识别右上角叉号关闭并退回大世界",
+            "recognition": "TemplateMatch",
+            "template": CLOSE_X_TEMPLATES,
+            "green_mask": True,
+            "roi": CLOSE_X_ROI,
+            "threshold": 0.60,
             "action": "Click",
-            "target": [1235, 42],
             "post_delay": 800,
             "next": [
                 "CheckMainWorld"
@@ -2031,9 +1881,9 @@ def update_interface_and_locales():
 
     # 读取旧 interface
     interface_data = json.loads(interface_path.read_text(encoding="utf-8"))
-    interface_data["version"] = "v0.0.2"
+    interface_data["version"] = "v0.0.3"
     interface_data["github"] = "https://github.com/Tspme1/MaaHSR"
-    interface_data["title"] = "MaaHSR v0.0.2"
+    interface_data["title"] = "MaaHSR v0.0.3"
 
     # 默认预设配置（新安装 APK 自动生成包含全部 6 项日常任务的默认配置）
     interface_data["preset"] = [
@@ -2178,13 +2028,13 @@ def update_interface_and_locales():
                     "PowerSelectCategory": {
                         "recognition": "OCR",
                         "expected": ["饰品提取", "位面饰品"],
-                        "roi": [105, 220, 330, 460],
+                        "roi": [80, 210, 460, 470],
                         "action": "Click",
                         "post_delay": 800,
                         "next": ["PowerClickEnterStage"]
                     },
                     "PowerClickEnterStage": {
-                        "roi": [985, 295, 190, 75]
+                        "roi": [850, 295, 340, 75]
                     }
                 }
             },
@@ -2195,14 +2045,14 @@ def update_interface_and_locales():
                     "PowerSelectCategory": {
                         "recognition": "DirectHit",
                         "action": "Swipe",
-                        "begin": [270, 580],
-                        "end": [270, 240],
+                        "begin": [320, 580],
+                        "end": [320, 240],
                         "duration": 450,
                         "post_delay": 700,
                         "next": ["PowerClickCavernTab"]
                     },
                     "PowerClickEnterStage": {
-                        "roi": [985, 195, 190, 75]
+                        "roi": [850, 195, 340, 75]
                     }
                 }
             },
@@ -2216,7 +2066,7 @@ def update_interface_and_locales():
                     "PowerSelectCategory": {
                         "recognition": "OCR",
                         "expected": ["经验材料", "信用点", "拟造花萼（金）", "拟造花萼(金)"],
-                        "roi": [105, 220, 330, 460],
+                        "roi": [80, 210, 460, 470],
                         "action": "Click",
                         "post_delay": 700,
                         "next": ["PowerClickEnterStage"]
@@ -2230,7 +2080,7 @@ def update_interface_and_locales():
                     "PowerSelectCategory": {
                         "recognition": "OCR",
                         "expected": ["行迹材料", "拟造花萼（赤）", "拟造花萼(赤)"],
-                        "roi": [105, 220, 330, 460],
+                        "roi": [80, 210, 460, 470],
                         "action": "Click",
                         "post_delay": 700,
                         "next": ["PowerClickEnterStage"]
@@ -2244,14 +2094,14 @@ def update_interface_and_locales():
                     "PowerSelectCategory": {
                         "recognition": "DirectHit",
                         "action": "Swipe",
-                        "begin": [270, 580],
-                        "end": [270, 240],
+                        "begin": [320, 580],
+                        "end": [320, 240],
                         "duration": 450,
                         "post_delay": 700,
                         "next": ["PowerClickStagnantTab"]
                     },
                     "PowerClickEnterStage": {
-                        "roi": [985, 195, 190, 75]
+                        "roi": [850, 195, 340, 75]
                     }
                 }
             },
@@ -2262,14 +2112,14 @@ def update_interface_and_locales():
                     "PowerSelectCategory": {
                         "recognition": "DirectHit",
                         "action": "Swipe",
-                        "begin": [270, 580],
-                        "end": [270, 240],
+                        "begin": [320, 580],
+                        "end": [320, 240],
                         "duration": 450,
                         "post_delay": 700,
                         "next": ["PowerClickEchoTab"]
                     },
                     "PowerClickEnterStage": {
-                        "roi": [985, 195, 190, 75]
+                        "roi": [850, 195, 340, 75]
                     }
                 }
             }
@@ -2286,7 +2136,7 @@ def update_interface_and_locales():
                 "label": "回忆之蕾 - 角色经验材料",
                 "pipeline_override": {
                     "PowerClickEnterStage": {
-                        "roi": [985, 240, 190, 100],
+                        "roi": [850, 240, 340, 100],
                         "order_by": "Vertical",
                         "index": 0
                     }
@@ -2297,7 +2147,7 @@ def update_interface_and_locales():
                 "label": "以太之蕾 - 光锥经验材料",
                 "pipeline_override": {
                     "PowerClickEnterStage": {
-                        "roi": [985, 340, 190, 95],
+                        "roi": [850, 340, 340, 95],
                         "order_by": "Vertical",
                         "index": 0
                     }
@@ -2308,7 +2158,7 @@ def update_interface_and_locales():
                 "label": "藏珍之蕾 - 信用点",
                 "pipeline_override": {
                     "PowerClickEnterStage": {
-                        "roi": [985, 440, 190, 95],
+                        "roi": [850, 440, 340, 95],
                         "order_by": "Vertical",
                         "index": 0
                     }
@@ -2451,7 +2301,7 @@ def update_interface_and_locales():
                 "label": "第 1 位支援角色",
                 "pipeline_override": {
                     "PowerSelectFirstSupport": {
-                        "target": [220, 190],
+                        "index": 0,
                         "focus": {
                             "Node.Recognition.Succeeded": "已选中第 1 位好友支援角色"
                         }
@@ -2463,7 +2313,7 @@ def update_interface_and_locales():
                 "label": "第 2 位支援角色",
                 "pipeline_override": {
                     "PowerSelectFirstSupport": {
-                        "target": [220, 306],
+                        "index": 1,
                         "focus": {
                             "Node.Recognition.Succeeded": "已选中第 2 位好友支援角色"
                         }
@@ -2475,7 +2325,7 @@ def update_interface_and_locales():
                 "label": "第 3 位支援角色",
                 "pipeline_override": {
                     "PowerSelectFirstSupport": {
-                        "target": [220, 422],
+                        "index": 2,
                         "focus": {
                             "Node.Recognition.Succeeded": "已选中第 3 位好友支援角色"
                         }
@@ -2487,7 +2337,7 @@ def update_interface_and_locales():
                 "label": "第 4 位支援角色",
                 "pipeline_override": {
                     "PowerSelectFirstSupport": {
-                        "target": [220, 538],
+                        "index": 3,
                         "focus": {
                             "Node.Recognition.Succeeded": "已选中第 4 位好友支援角色"
                         }
@@ -2612,7 +2462,7 @@ def update_interface_and_locales():
     }
 
     interface_path.write_text(json.dumps(interface_data, ensure_ascii=False, indent=4), encoding="utf-8")
-    print(f"  + interface.json 已更新至 v0.0.2")
+    print(f"  + interface.json 已更新至 v0.0.3")
 
     # 更新 zh_cn.json（非必要括号全部删除，任务标题只保留每日实训括号并改为领取每日活跃度奖励）
     locales_data = json.loads(zh_cn_path.read_text(encoding="utf-8"))
@@ -2654,4 +2504,4 @@ if __name__ == "__main__":
     build_masked_white_icons()
     build_pipelines()
     update_interface_and_locales()
-    print("ALL DONE for MaaHSR v0.0.2 Resource Build!")
+    print("ALL DONE for MaaHSR v0.0.3 Resource Build!")

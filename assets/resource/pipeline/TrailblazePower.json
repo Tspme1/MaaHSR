@@ -21,17 +21,13 @@
         ],
         "green_mask": true,
         "roi": [
-            970,
-            10,
-            80,
-            75
+            820,
+            5,
+            240,
+            85
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            1010,
-            44
-        ],
         "post_delay": 800,
         "next": [
             "PowerInSurvivalIndex",
@@ -47,17 +43,13 @@
         ],
         "green_mask": true,
         "roi": [
-            5,
-            25,
-            65,
-            70
+            0,
+            20,
+            220,
+            85
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            30,
-            60
-        ],
         "post_delay": 700,
         "next": [
             "PowerFromPhone"
@@ -70,16 +62,12 @@
             "指南"
         ],
         "roi": [
-            740,
-            575,
-            130,
-            115
+            600,
+            560,
+            320,
+            140
         ],
         "action": "Click",
-        "target": [
-            802,
-            633
-        ],
         "post_delay": 800,
         "next": [
             "PowerInSurvivalIndex",
@@ -87,26 +75,20 @@
         ]
     },
     "PowerSwitchToSurvivalTab": {
-        "desc": "识别已在指南界面后点击生存索引标签",
-        "recognition": "OCR",
-        "expected": [
-            "每日实训",
-            "生存索引",
-            "旷宇纷争",
-            "战术训练",
-            "星际和平指南"
+        "desc": "识别指南界面未选中态【生存索引】标签图标并动态点击",
+        "recognition": "TemplateMatch",
+        "template": [
+            "guide_tab_survival_off.png",
+            "guide_tab_survival.png"
         ],
         "roi": [
-            20,
-            10,
-            600,
-            150
+            140,
+            65,
+            360,
+            100
         ],
+        "threshold": 0.72,
         "action": "Click",
-        "target": [
-            284,
-            112
-        ],
         "post_delay": 700,
         "next": [
             "PowerInSurvivalIndex"
@@ -123,10 +105,10 @@
             "侵蚀隧洞"
         ],
         "roi": [
-            105,
-            220,
-            330,
-            460
+            80,
+            210,
+            460,
+            470
         ],
         "action": "DoNothing",
         "pre_delay": 0,
@@ -141,11 +123,11 @@
         "recognition": "DirectHit",
         "action": "Swipe",
         "begin": [
-            270,
+            320,
             260
         ],
         "end": [
-            270,
+            320,
             580
         ],
         "duration": 350,
@@ -162,10 +144,10 @@
             "培养目标"
         ],
         "roi": [
-            105,
-            220,
-            330,
-            460
+            80,
+            210,
+            460,
+            470
         ],
         "action": "Click",
         "post_delay": 700,
@@ -181,10 +163,10 @@
             "遗器"
         ],
         "roi": [
-            105,
-            220,
-            330,
-            460
+            80,
+            210,
+            460,
+            470
         ],
         "action": "Click",
         "post_delay": 700,
@@ -200,10 +182,10 @@
             "角色晋阶材料"
         ],
         "roi": [
-            105,
-            220,
-            330,
-            460
+            80,
+            210,
+            460,
+            470
         ],
         "action": "Click",
         "post_delay": 700,
@@ -219,10 +201,10 @@
             "行迹高级材料"
         ],
         "roi": [
-            105,
-            220,
-            330,
-            460
+            80,
+            210,
+            460,
+            470
         ],
         "action": "Click",
         "post_delay": 700,
@@ -238,9 +220,9 @@
             "传送"
         ],
         "roi": [
-            985,
+            850,
             195,
-            190,
+            340,
             135
         ],
         "order_by": "Vertical",
@@ -263,10 +245,10 @@
             "挑战"
         ],
         "roi": [
-            750,
-            540,
-            500,
-            155
+            600,
+            530,
+            660,
+            175
         ],
         "action": "DoNothing",
         "pre_delay": 0,
@@ -282,10 +264,10 @@
         "recognition": "TemplateMatch",
         "template": "quick_refill_off.png",
         "roi": [
-            1175,
-            460,
-            80,
-            95
+            1030,
+            455,
+            240,
+            105
         ],
         "threshold": 0.72,
         "action": "Click",
@@ -305,10 +287,10 @@
         "recognition": "TemplateMatch",
         "template": "count_plus.png",
         "roi": [
-            1170,
-            515,
-            85,
-            95
+            1020,
+            510,
+            250,
+            105
         ],
         "threshold": 0.72,
         "action": "Click",
@@ -339,16 +321,12 @@
             "快速刷取"
         ],
         "roi": [
-            600,
-            620,
-            190,
-            80
+            480,
+            615,
+            360,
+            90
         ],
         "action": "Click",
-        "target": [
-            694,
-            662
-        ],
         "post_delay": 1000,
         "max_hit": 0,
         "focus": {
@@ -366,20 +344,15 @@
         "recognition": "OCR",
         "expected": [
             "确认",
-            "确定",
-            "使用助燃券"
+            "确定"
         ],
         "roi": [
-            620,
-            360,
-            400,
-            270
+            580,
+            500,
+            440,
+            140
         ],
         "action": "Click",
-        "target": [
-            815,
-            590
-        ],
         "post_delay": 1500,
         "focus": {
             "Node.Recognition.Succeeded": "已确认使用助燃券快速刷取，等待刷取完成..."
@@ -394,21 +367,15 @@
         "desc": "助燃券快速刷取完成后点击【关闭】按钮",
         "recognition": "OCR",
         "expected": [
-            "关闭",
-            "再来一次",
-            "第1次刷取"
+            "关闭"
         ],
         "roi": [
-            280,
-            280,
-            720,
-            350
+            260,
+            530,
+            420,
+            110
         ],
         "action": "Click",
-        "target": [
-            465,
-            590
-        ],
         "post_delay": 1000,
         "focus": {
             "Node.Recognition.Succeeded": "已完成助燃券快速刷取，点击【关闭】并退回大世界"
@@ -425,17 +392,13 @@
         "recognition": "TemplateMatch",
         "template": "quick_battle_close.png",
         "roi": [
-            290,
-            540,
-            350,
-            90
+            250,
+            530,
+            440,
+            110
         ],
         "threshold": 0.85,
         "action": "Click",
-        "target": [
-            465,
-            590
-        ],
         "post_delay": 1000,
         "focus": {
             "Node.Recognition.Succeeded": "已完成助燃券快速刷取，点击【关闭】并退回大世界"
@@ -454,16 +417,12 @@
             "挑战"
         ],
         "roi": [
-            790,
-            615,
-            470,
-            85
+            680,
+            610,
+            580,
+            95
         ],
         "action": "Click",
-        "target": [
-            1030,
-            662
-        ],
         "post_delay": 900,
         "next": [
             "PowerInsufficientCancel",
@@ -477,10 +436,10 @@
             "开始挑战"
         ],
         "roi": [
-            830,
-            610,
-            430,
-            85
+            680,
+            605,
+            580,
+            95
         ],
         "action": "DoNothing",
         "pre_delay": 0,
@@ -496,45 +455,45 @@
             "支援"
         ],
         "roi": [
-            470,
-            520,
-            760,
-            170
+            400,
+            515,
+            840,
+            180
         ],
         "action": "Click",
         "post_delay": 700,
         "max_hit": 1,
         "focus": {
-            "Node.Recognition.Succeeded": "正在打开支援列表选择好友第一位支援角色..."
+            "Node.Recognition.Succeeded": "正在打开支援列表选择好友支援角色..."
         },
         "next": [
             "PowerSelectFirstSupport"
         ]
     },
     "PowerSelectFirstSupport": {
-        "desc": "在支援角色列表中点击左侧第一位好友支援角色卡片",
+        "desc": "在支援角色列表中按【等级】OCR 动态定位并点击指定槽位好友支援角色卡片",
         "recognition": "OCR",
         "expected": [
-            "支援列表",
-            "支援角色",
-            "仅查看好友",
-            "刷新列表",
-            "支援详情"
+            "等级"
         ],
         "roi": [
             20,
-            40,
-            480,
-            660
+            120,
+            280,
+            480
         ],
+        "order_by": "Vertical",
+        "index": 0,
         "action": "Click",
-        "target": [
-            220,
-            190
+        "target_offset": [
+            60,
+            -25,
+            0,
+            0
         ],
         "post_delay": 550,
         "focus": {
-            "Node.Recognition.Succeeded": "已选中第一位好友支援角色"
+            "Node.Recognition.Succeeded": "已选中第 1 位好友支援角色"
         },
         "next": [
             "PowerConfirmSupportJoin",
@@ -542,7 +501,7 @@
         ]
     },
     "PowerConfirmSupportJoin": {
-        "desc": "在普通副本支援角色页点击右下角【确认】让第一位好友支援角色入队",
+        "desc": "在普通副本支援角色页点击右下角【确认】让好友支援角色入队",
         "recognition": "OCR",
         "expected": [
             "确认",
@@ -550,19 +509,15 @@
             "更换"
         ],
         "roi": [
-            900,
-            615,
-            350,
-            85
+            740,
+            610,
+            520,
+            95
         ],
         "action": "Click",
-        "target": [
-            1085,
-            664
-        ],
         "post_delay": 700,
         "focus": {
-            "Node.Recognition.Succeeded": "已确认第一位好友支援角色入队"
+            "Node.Recognition.Succeeded": "已确认好友支援角色入队"
         },
         "next": [
             "PowerClickStartChallenge"
@@ -575,16 +530,12 @@
             "开始挑战"
         ],
         "roi": [
-            830,
-            610,
-            430,
-            85
+            680,
+            605,
+            580,
+            95
         ],
         "action": "Click",
-        "target": [
-            1070,
-            660
-        ],
         "post_delay": 2500,
         "max_hit": 2,
         "focus": {
@@ -642,16 +593,12 @@
             "再来一次"
         ],
         "roi": [
-            670,
-            595,
-            340,
-            80
+            600,
+            585,
+            450,
+            95
         ],
         "action": "Click",
-        "target": [
-            844,
-            634
-        ],
         "post_delay": 2500,
         "max_hit": 0,
         "focus": {
@@ -670,16 +617,12 @@
             "退出关卡"
         ],
         "roi": [
-            260,
-            595,
-            350,
-            80
+            220,
+            585,
+            450,
+            95
         ],
         "action": "Click",
-        "target": [
-            436,
-            634
-        ],
         "post_delay": 2000,
         "focus": {
             "Node.Recognition.Succeeded": "已完成当前轮次，退出关卡"
@@ -701,10 +644,10 @@
             "挑战"
         ],
         "roi": [
-            750,
-            540,
-            500,
-            155
+            600,
+            530,
+            660,
+            175
         ],
         "action": "DoNothing",
         "pre_delay": 0,
@@ -723,10 +666,10 @@
         "recognition": "TemplateMatch",
         "template": "count_plus.png",
         "roi": [
-            1170,
-            515,
-            85,
-            95
+            1020,
+            510,
+            250,
+            105
         ],
         "threshold": 0.72,
         "action": "Click",
@@ -749,17 +692,13 @@
         ],
         "green_mask": true,
         "roi": [
-            1190,
-            5,
-            85,
-            80
+            1040,
+            0,
+            240,
+            95
         ],
-        "threshold": 0.65,
+        "threshold": 0.6,
         "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
         "post_delay": 900,
         "next": [
             "CheckMainWorld",
@@ -768,7 +707,7 @@
         ]
     },
     "PowerInsufficientCancel": {
-        "desc": "开拓力与后备开拓力均不足时弹出【开拓力补充】弹窗，点击取消并退回大世界",
+        "desc": "开拓力与后备开拓力均不足时弹出【开拓力补充】弹窗，转入动态点击取消并退回大世界",
         "recognition": "OCR",
         "expected": [
             "开拓力补充",
@@ -782,18 +721,32 @@
             760,
             360
         ],
-        "action": "Click",
-        "target": [
-            465,
-            520
-        ],
-        "post_delay": 1100,
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
         "focus": {
             "Node.Recognition.Succeeded": "体力不足，已停止刷取并退回大世界"
         },
         "next": [
+            "PowerInsufficientClickCancel"
+        ]
+    },
+    "PowerInsufficientClickCancel": {
+        "desc": "在【开拓力补充】弹窗中动态识别并点击【取消】按钮",
+        "recognition": "OCR",
+        "expected": [
+            "取消"
+        ],
+        "roi": [
+            260,
+            460,
+            440,
+            120
+        ],
+        "action": "Click",
+        "post_delay": 1100,
+        "next": [
             "PowerCloseAfterExit",
-            "PowerCloseStageByText",
             "PowerDoneClose",
             "CheckMainWorld"
         ]
@@ -809,17 +762,13 @@
         ],
         "green_mask": true,
         "roi": [
-            1190,
-            5,
-            85,
-            80
+            1040,
+            0,
+            240,
+            95
         ],
-        "threshold": 0.65,
+        "threshold": 0.6,
         "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
         "post_delay": 900,
         "max_hit": 4,
         "next": [
@@ -829,7 +778,7 @@
         ]
     },
     "PowerCloseStageByText": {
-        "desc": "通过识别关卡页或指南页文字直接点击右上角叉号退出",
+        "desc": "通过识别关卡页或指南页文字后转由动态叉号识别退出（不盲点写死坐标）",
         "recognition": "OCR",
         "expected": [
             "挑战",
@@ -846,26 +795,33 @@
             1240,
             690
         ],
-        "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
-        "post_delay": 900,
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
         "max_hit": 4,
         "next": [
-            "CheckMainWorld",
             "PowerCloseAfterExit",
-            "PowerCloseStageByText"
+            "CheckMainWorld"
         ]
     },
     "PowerDoneClose": {
-        "desc": "关闭并退回大世界",
-        "action": "Click",
-        "target": [
-            1235,
-            42
+        "desc": "动态识别右上角叉号关闭并退回大世界",
+        "recognition": "TemplateMatch",
+        "template": [
+            "phone_close_mask.png",
+            "stage_close_dark_mask.png",
+            "phone_close.png",
+            "stage_close_dark.png"
         ],
+        "green_mask": true,
+        "roi": [
+            1040,
+            0,
+            240,
+            95
+        ],
+        "threshold": 0.6,
+        "action": "Click",
         "post_delay": 800,
         "next": [
             "CheckMainWorld"

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Tspme1/MaaHSR/releases"><img src="https://img.shields.io/badge/release-v0.0.2-blue?style=flat-square" alt="Release v0.0.2" /></a>
+  <a href="https://github.com/Tspme1/MaaHSR/releases"><img src="https://img.shields.io/badge/release-v0.0.3-blue?style=flat-square" alt="Release v0.0.3" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License" /></a>
   <a href="https://github.com/MaaXYZ/MaaFramework"><img src="https://img.shields.io/badge/MaaFramework-v5.14.0-orange?style=flat-square" alt="MaaFramework v5.14.0" /></a>
 </p>
@@ -23,7 +23,7 @@
   - 采用 Android `AppOpsManager` 多通道音频管控（`OP_PLAY_AUDIO = 28` + `OP_TAKE_AUDIO_FOCUS = 32`）结合 `cmd appops set --uid` 双重静音锁。
   - 在关闭虚拟屏或强停游戏前，预先维持静音锁并先执行 `am force-stop`，彻底消除退出瞬间 1 秒声音外漏问题。
 
-### 2. 日常一条龙全流程自动化（`v0.0.2`）
+### 2. 日常一条龙全流程自动化（`v0.0.3`）
 安装 APK 后默认内置 **「日常一条龙」** 配置预设，开箱即用，包含以下 6 大核心任务模块：
 
 | 顺序 | 任务名称 | 功能与自动化细节 |
@@ -68,7 +68,7 @@
 - **双轨智能识别**：
   - **全量版本更新（APK）**：当 GitHub Release 包含 `MaaHSR-v<version>-arm64-v8a.apk` 时，自动下载并拉起系统安装器升级。
   - **轻量资源热更新（ZIP）**：当 GitHub Release 仅上传 `MaaHSR-resource-v<version>.zip`（约 480 KB，不含 18MB OCR 模型）时，APP 自动下载并在应用内增量覆盖解压重载，**无需重新安装 APK 即可秒级更新流水线与截图模版**。
-- **版本号体系**：正式版采用标准三段式 `vX.Y.Z`（当前版本为 `v0.0.2`），测试/热更构建支持四段式 `vX.Y.Z.W`（如 `v0.0.1.1`，由 `UpdateVersion.kt` 自动转换为高优先级补丁号参与比较）。
+- **版本号体系**：正式版采用标准三段式 `vX.Y.Z`（当前版本为 `v0.0.3`），测试/热更构建支持四段式 `vX.Y.Z.W`（如 `v0.0.1.1`，由 `UpdateVersion.kt` 自动转换为高优先级补丁号参与比较）。
 
 ---
 
@@ -103,7 +103,7 @@ MaaHSR/
 ### 1. 生成流水线与轻量资源热更新包
 ```powershell
 python tools/build_hsr_resources.py
-python tools/build_resource_pack.py --version v0.0.2
+python tools/build_resource_pack.py --version v0.0.3
 ```
 
 ### 2. 编译 Android APK（内置完整 `pi.zip` 资源包）

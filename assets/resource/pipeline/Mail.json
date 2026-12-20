@@ -20,17 +20,13 @@
         ],
         "green_mask": true,
         "roi": [
-            5,
-            25,
-            65,
-            70
+            0,
+            20,
+            220,
+            85
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            30,
-            60
-        ],
         "post_delay": 800,
         "next": [
             "MailFromPhone",
@@ -48,45 +44,36 @@
         ],
         "green_mask": true,
         "roi": [
-            1195,
-            190,
-            80,
-            80
+            1020,
+            175,
+            260,
+            105
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            1236,
-            230
-        ],
         "post_delay": 900,
         "next": [
             "MailAlreadyOpen"
         ]
     },
     "MailFromPhoneByAnchor": {
-        "desc": "当背景变化导致邮箱图标模板未命中时，通过识别手机菜单文字锚点直接点击右侧固定邮箱坐标",
+        "desc": "当背景变化导致邮箱图标模板未命中时，通过识别手机菜单【委托】文本相对偏移点击右侧邮箱图标",
         "recognition": "OCR",
         "expected": [
-            "委托",
-            "指南",
-            "合成",
-            "成就",
-            "角色",
-            "跃迁",
-            "商店",
-            "好友"
+            "委托"
         ],
         "roi": [
-            580,
-            250,
-            620,
-            450
+            880,
+            240,
+            340,
+            150
         ],
         "action": "Click",
-        "target": [
-            1236,
-            230
+        "target_offset": [
+            112,
+            -105,
+            0,
+            0
         ],
         "post_delay": 900,
         "next": [
@@ -104,7 +91,7 @@
         "roi": [
             20,
             10,
-            500,
+            650,
             690
         ],
         "action": "DoNothing",
@@ -122,16 +109,12 @@
             "全部领取"
         ],
         "roi": [
-            250,
-            620,
-            230,
-            75
+            180,
+            610,
+            440,
+            90
         ],
         "action": "Click",
-        "target": [
-            365,
-            657
-        ],
         "post_delay": 900,
         "focus": {
             "Node.Recognition.Succeeded": "已点击邮件【全部领取】"
@@ -166,11 +149,22 @@
     },
     "MailDoneClose": {
         "desc": "关闭邮箱界面",
-        "action": "Click",
-        "target": [
-            1235,
-            42
+        "recognition": "TemplateMatch",
+        "template": [
+            "phone_close_mask.png",
+            "stage_close_dark_mask.png",
+            "phone_close.png",
+            "stage_close_dark.png"
         ],
+        "green_mask": true,
+        "roi": [
+            1040,
+            0,
+            240,
+            95
+        ],
+        "threshold": 0.65,
+        "action": "Click",
         "post_delay": 600,
         "next": [
             "MailExitPhone",
@@ -188,17 +182,13 @@
         ],
         "green_mask": true,
         "roi": [
-            1190,
-            5,
-            85,
-            80
+            1040,
+            0,
+            240,
+            95
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
         "post_delay": 600,
         "next": [
             "CheckMainWorld"
@@ -206,11 +196,22 @@
     },
     "MailReturnAndRetry": {
         "desc": "异常时退回重试",
-        "action": "Click",
-        "target": [
-            1235,
-            42
+        "recognition": "TemplateMatch",
+        "template": [
+            "phone_close_mask.png",
+            "stage_close_dark_mask.png",
+            "phone_close.png",
+            "stage_close_dark.png"
         ],
+        "green_mask": true,
+        "roi": [
+            1040,
+            0,
+            240,
+            95
+        ],
+        "threshold": 0.65,
+        "action": "Click",
         "post_delay": 600,
         "next": [
             "MailOpenPhone",

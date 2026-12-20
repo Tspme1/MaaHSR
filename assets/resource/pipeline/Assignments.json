@@ -19,17 +19,13 @@
         ],
         "green_mask": true,
         "roi": [
-            5,
-            25,
-            65,
-            70
+            0,
+            20,
+            220,
+            85
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            30,
-            60
-        ],
         "post_delay": 800,
         "next": [
             "AssignmentFromPhone"
@@ -42,16 +38,12 @@
             "委托"
         ],
         "roi": [
-            1050,
-            250,
-            140,
-            120
+            900,
+            240,
+            320,
+            150
         ],
         "action": "Click",
-        "target": [
-            1123,
-            310
-        ],
         "post_delay": 900,
         "next": [
             "AssignmentAlreadyOpen"
@@ -68,7 +60,7 @@
         "roi": [
             20,
             10,
-            900,
+            960,
             650
         ],
         "action": "DoNothing",
@@ -85,17 +77,13 @@
         "recognition": "TemplateMatch",
         "template": "assignment_claim.png",
         "roi": [
-            840,
-            590,
-            340,
-            90
+            700,
+            580,
+            520,
+            110
         ],
         "threshold": 0.75,
         "action": "Click",
-        "target": [
-            1011,
-            636
-        ],
         "post_delay": 900,
         "focus": {
             "Node.Recognition.Succeeded": "已点击委托【领取奖励】"
@@ -113,10 +101,10 @@
             "领取奖励"
         ],
         "roi": [
-            350,
-            580,
-            830,
-            110
+            250,
+            570,
+            980,
+            125
         ],
         "action": "Click",
         "post_delay": 900,
@@ -133,10 +121,10 @@
             "再次派遣"
         ],
         "roi": [
-            400,
-            580,
-            600,
-            110
+            300,
+            570,
+            760,
+            125
         ],
         "action": "Click",
         "post_delay": 900,
@@ -170,11 +158,22 @@
     },
     "AssignmentDoneClose": {
         "desc": "关闭委托界面退回手机菜单",
-        "action": "Click",
-        "target": [
-            1235,
-            42
+        "recognition": "TemplateMatch",
+        "template": [
+            "phone_close_mask.png",
+            "stage_close_dark_mask.png",
+            "phone_close.png",
+            "stage_close_dark.png"
         ],
+        "green_mask": true,
+        "roi": [
+            1040,
+            0,
+            240,
+            95
+        ],
+        "threshold": 0.65,
+        "action": "Click",
         "post_delay": 600,
         "next": [
             "AssignmentExitPhone",
@@ -192,17 +191,13 @@
         ],
         "green_mask": true,
         "roi": [
-            1190,
-            5,
-            85,
-            80
+            1040,
+            0,
+            240,
+            95
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
         "post_delay": 600,
         "next": [
             "CheckMainWorld"
@@ -210,11 +205,22 @@
     },
     "AssignmentReturnAndRetry": {
         "desc": "异常时退回重试",
-        "action": "Click",
-        "target": [
-            1235,
-            42
+        "recognition": "TemplateMatch",
+        "template": [
+            "phone_close_mask.png",
+            "stage_close_dark_mask.png",
+            "phone_close.png",
+            "stage_close_dark.png"
         ],
+        "green_mask": true,
+        "roi": [
+            1040,
+            0,
+            240,
+            95
+        ],
+        "threshold": 0.65,
+        "action": "Click",
         "post_delay": 600,
         "next": [
             "AssignmentOpenPhone",

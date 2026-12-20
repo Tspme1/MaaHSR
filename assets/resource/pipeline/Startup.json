@@ -20,16 +20,12 @@
             "进入游戏"
         ],
         "roi": [
-            450,
+            400,
             520,
-            380,
+            480,
             180
         ],
         "action": "Click",
-        "target": [
-            640,
-            660
-        ],
         "post_delay": 3000,
         "next": [
             "CheckMainWorld",
@@ -109,10 +105,10 @@
         ],
         "green_mask": true,
         "roi": [
-            5,
-            25,
-            65,
-            70
+            0,
+            20,
+            220,
+            85
         ],
         "threshold": 0.65,
         "action": "DoNothing",
@@ -140,10 +136,10 @@
             "无名勋礼"
         ],
         "roi": [
-            730,
-            250,
-            460,
-            450
+            580,
+            240,
+            620,
+            460
         ],
         "action": "DoNothing",
         "pre_delay": 0,
@@ -158,17 +154,13 @@
         ],
         "green_mask": true,
         "roi": [
-            5,
-            25,
-            65,
-            70
+            0,
+            20,
+            220,
+            85
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            30,
-            60
-        ],
         "post_delay": 700
     },
     "CloseTopRightModal": {
@@ -182,17 +174,13 @@
         ],
         "green_mask": true,
         "roi": [
-            1190,
-            5,
-            85,
-            80
+            1040,
+            0,
+            240,
+            95
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
         "post_delay": 600
     },
     "ReturnToMainWorld": {

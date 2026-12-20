@@ -20,17 +20,13 @@
         ],
         "green_mask": true,
         "roi": [
-            840,
-            10,
-            75,
-            75
+            680,
+            5,
+            260,
+            85
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            876,
-            44
-        ],
         "post_delay": 900,
         "next": [
             "HonorAlreadyOpen"
@@ -45,17 +41,13 @@
         ],
         "green_mask": true,
         "roi": [
-            5,
-            25,
-            65,
-            70
+            0,
+            20,
+            220,
+            85
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            30,
-            60
-        ],
         "post_delay": 800,
         "next": [
             "HonorFromPhone",
@@ -69,23 +61,19 @@
             "无名勋礼"
         ],
         "roi": [
-            850,
-            470,
-            120,
-            115
+            680,
+            450,
+            340,
+            140
         ],
         "action": "Click",
-        "target": [
-            910,
-            525
-        ],
         "post_delay": 900,
         "next": [
             "HonorAlreadyOpen"
         ]
     },
     "HonorClosePhoneAndClickHud": {
-        "desc": "若手机菜单中未出现无名勋礼磁贴，关闭手机菜单并退回大世界点击右上角HUD图标",
+        "desc": "若手机菜单中未出现无名勋礼磁贴，识别手机菜单后触发关闭并退回大世界点击右上角HUD图标",
         "recognition": "OCR",
         "expected": [
             "委托",
@@ -99,30 +87,34 @@
             620,
             450
         ],
-        "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
-        "post_delay": 800,
+        "action": "DoNothing",
+        "pre_delay": 0,
+        "post_delay": 0,
         "next": [
-            "HonorOpenFromHud",
-            "HonorClickHudDirect"
+            "HonorClosePhoneModal"
         ]
     },
-    "HonorClickHudDirect": {
-        "desc": "直接点击右上角HUD无名勋礼坐标",
-        "recognition": "DirectHit",
-        "action": "Click",
-        "target": [
-            876,
-            44
+    "HonorClosePhoneModal": {
+        "desc": "动态识别并点击右上角关闭按钮退出手机菜单",
+        "recognition": "TemplateMatch",
+        "template": [
+            "phone_close_mask.png",
+            "stage_close_dark_mask.png",
+            "phone_close.png",
+            "stage_close_dark.png"
         ],
-        "max_hit": 1,
-        "post_delay": 900,
+        "green_mask": true,
+        "roi": [
+            1040,
+            0,
+            240,
+            95
+        ],
+        "threshold": 0.65,
+        "action": "Click",
+        "post_delay": 800,
         "next": [
-            "HonorAlreadyOpen",
-            "HonorDoneClose"
+            "HonorOpenFromHud"
         ]
     },
     "HonorAlreadyOpen": {
@@ -134,8 +126,8 @@
         "roi": [
             20,
             10,
-            220,
-            70
+            360,
+            80
         ],
         "action": "DoNothing",
         "pre_delay": 0,
@@ -145,12 +137,20 @@
         ]
     },
     "HonorSwitchToQuestTab": {
-        "desc": "点击左侧任务标签",
-        "action": "Click",
-        "target": [
-            46,
-            208
+        "desc": "动态识别并点击左侧任务标签",
+        "recognition": "TemplateMatch",
+        "template": [
+            "honor_tab_quest_off.png",
+            "honor_tab_quest.png"
         ],
+        "roi": [
+            0,
+            155,
+            240,
+            120
+        ],
+        "threshold": 0.7,
+        "action": "Click",
         "post_delay": 700,
         "next": [
             "HonorClaimQuests",
@@ -165,10 +165,10 @@
             "领取"
         ],
         "roi": [
-            750,
-            580,
-            490,
-            125
+            600,
+            575,
+            650,
+            130
         ],
         "action": "Click",
         "post_delay": 800,
@@ -205,12 +205,20 @@
         ]
     },
     "HonorSwitchToRewardTab": {
-        "desc": "点击左侧奖励标签",
-        "action": "Click",
-        "target": [
-            46,
-            122
+        "desc": "动态识别并点击左侧奖励标签",
+        "recognition": "TemplateMatch",
+        "template": [
+            "honor_tab_reward_off.png",
+            "honor_tab_reward.png"
         ],
+        "roi": [
+            0,
+            70,
+            240,
+            110
+        ],
+        "threshold": 0.7,
+        "action": "Click",
         "post_delay": 700,
         "next": [
             "HonorClaimRewards",
@@ -219,16 +227,16 @@
         ]
     },
     "HonorClaimRewards": {
-        "desc": "点击奖励一键领取（兼容未解锁荣勋时位于左侧 [788,646,166,46] 与右侧两种位置）",
+        "desc": "点击奖励一键领取（兼容未解锁荣勋时位于左侧与右侧两种位置）",
         "recognition": "OCR",
         "expected": [
             "一键领取"
         ],
         "roi": [
-            750,
-            620,
-            490,
-            90
+            600,
+            610,
+            650,
+            100
         ],
         "action": "Click",
         "post_delay": 800,
@@ -245,10 +253,10 @@
         "recognition": "TemplateMatch",
         "template": "honor_reward_claim_all.png",
         "roi": [
-            750,
-            620,
-            490,
-            90
+            600,
+            610,
+            650,
+            100
         ],
         "threshold": 0.75,
         "action": "Click",
@@ -286,11 +294,22 @@
     },
     "HonorDoneClose": {
         "desc": "关闭无名勋礼界面",
-        "action": "Click",
-        "target": [
-            1235,
-            42
+        "recognition": "TemplateMatch",
+        "template": [
+            "phone_close_mask.png",
+            "stage_close_dark_mask.png",
+            "phone_close.png",
+            "stage_close_dark.png"
         ],
+        "green_mask": true,
+        "roi": [
+            1040,
+            0,
+            240,
+            95
+        ],
+        "threshold": 0.65,
+        "action": "Click",
         "post_delay": 600,
         "next": [
             "HonorExitPhone",
@@ -308,17 +327,13 @@
         ],
         "green_mask": true,
         "roi": [
-            1190,
-            5,
-            85,
-            80
+            1040,
+            0,
+            240,
+            95
         ],
         "threshold": 0.65,
         "action": "Click",
-        "target": [
-            1235,
-            42
-        ],
         "post_delay": 600,
         "next": [
             "CheckMainWorld"
